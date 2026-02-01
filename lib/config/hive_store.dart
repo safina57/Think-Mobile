@@ -1,4 +1,4 @@
-import 'package:conduit/model/user_model.dart';
+import 'package:think/model/user_model.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:rxdart/subjects.dart';
