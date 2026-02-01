@@ -1,4 +1,4 @@
-package com.example.social_media_pro_max_mobile
+package com.example.think
 
 import io.flutter.embedding.android.FlutterActivity
 
