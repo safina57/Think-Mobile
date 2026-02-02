@@ -129,15 +129,17 @@ class AllArticlesImpl extends AllArticlesRepo {
       print('[getArticlesByAuthor] Status: ${response.statusCode}');
       print('[getArticlesByAuthor] Body: ${response.body}');
 
-      if (response.statusCode == 200) {
+      if (response.statusCode >= 200 && response.statusCode < 300) {
         Map<String, dynamic> jsonData = json.decode(response.body);
+        print('[getArticlesByAuthor] JSON keys: ${jsonData.keys}');
         List<dynamic> data = jsonData["articles"];
+        print('[getArticlesByAuthor] Articles count: ${data.length}');
         List<AllArticlesModel> s =
             List.from((data).map((e) => AllArticlesModel.fromJson(e)));
-        print('[getArticlesByAuthor] Parsed ${s.length} articles');
+        print('[getArticlesByAuthor] Successfully parsed ${s.length} articles');
         return s;
       } else {
-        throw Exception('Failed to load articles: ${response.statusCode}');
+        throw Exception('Failed to load articles: ${response.statusCode} - ${response.body}');
       }
     } catch (e) {
       print('[getArticlesByAuthor] Error: $e');
@@ -156,15 +158,17 @@ class AllArticlesImpl extends AllArticlesRepo {
       print('[getFavoritedArticlesByUser] Status: ${response.statusCode}');
       print('[getFavoritedArticlesByUser] Body: ${response.body}');
 
-      if (response.statusCode == 200) {
+      if (response.statusCode >= 200 && response.statusCode < 300) {
         Map<String, dynamic> jsonData = json.decode(response.body);
+        print('[getFavoritedArticlesByUser] JSON keys: ${jsonData.keys}');
         List<dynamic> data = jsonData["articles"];
+        print('[getFavoritedArticlesByUser] Articles count: ${data.length}');
         List<AllArticlesModel> s =
             List.from((data).map((e) => AllArticlesModel.fromJson(e)));
-        print('[getFavoritedArticlesByUser] Parsed ${s.length} articles');
+        print('[getFavoritedArticlesByUser] Successfully parsed ${s.length} articles');
         return s;
       } else {
-        throw Exception('Failed to load favorited articles: ${response.statusCode}');
+        throw Exception('Failed to load favorited articles: ${response.statusCode} - ${response.body}');
       }
     } catch (e) {
       print('[getFavoritedArticlesByUser] Error: $e');
@@ -275,27 +279,31 @@ class AllArticlesImpl extends AllArticlesRepo {
 
   Future<String> addComment(
       AddCommentModel addCommentModel, String slug) async {
-    String url =
-        ApiConstant.BASE_COMMENT_URL + "/${slug}" + ApiConstant.END_COMMENT_URL;
-    // print(url);
-    Map<String, dynamic> body = addCommentModel.toJson();
-    http.Response response = await UserClient.instance.doPostComment(url, body);
-    // print(body);
-    dynamic jsonData = jsonDecode(response.body);
-    String message = '';
-    if (jsonData['errors'] != null) {
-      Map<String, dynamic> errors = jsonData['errors'];
-      String fieldName = errors.keys.first;
-      String errorValue = errors[fieldName][0];
-      message = '$fieldName $errorValue';
-    }
-    if (response.statusCode == 200) {
-      // dynamic jsonData = jsonDecode(response.body);
-      return response.reasonPhrase.toString();
-    } else if (response.statusCode == 403) {
-      throw message;
-    } else {
-      throw message;
+    try {
+      String url =
+          ApiConstant.BASE_COMMENT_URL + "/${slug}" + ApiConstant.END_COMMENT_URL;
+      print('[addComment] URL: $url');
+      Map<String, dynamic> body = addCommentModel.toJson();
+      http.Response response = await UserClient.instance.doPostComment(url, body);
+      print('[addComment] Status: ${response.statusCode}');
+      print('[addComment] Body: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return 'Comment posted successfully';
+      } else {
+        dynamic jsonData = jsonDecode(response.body);
+        String message = '';
+        if (jsonData['errors'] != null) {
+          Map<String, dynamic> errors = jsonData['errors'];
+          String fieldName = errors.keys.first;
+          String errorValue = errors[fieldName][0];
+          message = '$fieldName $errorValue';
+        }
+        throw message.isNotEmpty ? message : 'Failed to post comment: ${response.statusCode}';
+      }
+    } catch (e) {
+      print('[addComment] Error: $e');
+      rethrow;
     }
   }
 
@@ -308,18 +316,41 @@ class AllArticlesImpl extends AllArticlesRepo {
       print('[getComment] Status: ${response.statusCode}');
       print('[getComment] Body: ${response.body}');
 
-      if (response.statusCode == 200) {
-        Map<String, dynamic> jsonData = json.decode(response.body);
-        List<dynamic> data = jsonData["comments"];
-        List<CommentModel> s = List<CommentModel>.from(
-            data.map((e) => CommentModel.fromJson(e as Map<String, dynamic>)));
-        print('[getComment] Parsed ${s.length} comments');
-        return s;
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        try {
+          Map<String, dynamic> jsonData = json.decode(response.body);
+          print('[getComment] JSON keys: ${jsonData.keys}');
+
+          // Handle case where comments might be empty array
+          if (!jsonData.containsKey("comments")) {
+            print('[getComment] No "comments" key in response');
+            return [];
+          }
+
+          List<dynamic> data = jsonData["comments"];
+          print('[getComment] Comments array length: ${data.length}');
+
+          if (data.isEmpty) {
+            print('[getComment] Comments array is empty, returning empty list');
+            return [];
+          }
+
+          List<CommentModel> s = List<CommentModel>.from(
+              data.map((e) => CommentModel.fromJson(e as Map<String, dynamic>)));
+          print('[getComment] Successfully parsed ${s.length} comments');
+          return s;
+        } catch (parseError) {
+          print('[getComment] Parsing error: $parseError');
+          print('[getComment] Raw response: ${response.body}');
+          throw Exception('Failed to parse comments: $parseError');
+        }
       } else {
-        throw Exception('Failed to load comments: ${response.statusCode}');
+        print('[getComment] Non-2xx status code: ${response.statusCode}');
+        throw Exception('Failed to load comments: ${response.statusCode} - ${response.body}');
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       print('[getComment] Error: $e');
+      print('[getComment] StackTrace: $stackTrace');
       rethrow;
     }
   }

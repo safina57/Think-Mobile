@@ -49,31 +49,53 @@ class ArticleAnswerService {
 
       if (streamedResponse.statusCode == 200) {
         // Process SSE stream
+        String buffer = '';
         await for (var chunk in streamedResponse.stream.transform(utf8.decoder)) {
-          // Parse SSE format
-          final lines = chunk.split('\n');
-          for (var line in lines) {
-            if (line.startsWith('data: ')) {
-              final data = line.substring(6).trim();
-              if (data.isNotEmpty && data != '[DONE]') {
-                try {
-                  // Try to parse as JSON in case the API sends structured data
-                  final jsonData = jsonDecode(data);
-                  if (jsonData is Map && jsonData.containsKey('content')) {
+          buffer += chunk;
+
+          // Process complete SSE events (separated by double newlines)
+          while (buffer.contains('\n\n')) {
+            final eventEndIndex = buffer.indexOf('\n\n');
+            final event = buffer.substring(0, eventEndIndex);
+            buffer = buffer.substring(eventEndIndex + 2);
+
+            // Parse the event
+            final lines = event.split('\n');
+            String? eventType;
+            String? data;
+
+            for (var line in lines) {
+              if (line.startsWith('event: ')) {
+                eventType = line.substring(7).trim();
+              } else if (line.startsWith('data: ')) {
+                data = line.substring(6).trim();
+              }
+            }
+
+            // Skip metadata events, process only data events
+            if (data != null && data.isNotEmpty && data != '[DONE]') {
+              try {
+                // Parse JSON data
+                final jsonData = jsonDecode(data);
+                if (jsonData is Map) {
+                  // Extract delta from {"delta": "..."}
+                  if (jsonData.containsKey('delta')) {
+                    final delta = jsonData['delta'] as String;
+                    if (delta.isNotEmpty) {
+                      yield delta;
+                    }
+                  } else if (jsonData.containsKey('content')) {
                     yield jsonData['content'] as String;
-                  } else if (jsonData is Map && jsonData.containsKey('text')) {
+                  } else if (jsonData.containsKey('text')) {
                     yield jsonData['text'] as String;
-                  } else {
-                    yield data;
                   }
-                } catch (e) {
-                  // If not JSON, yield the raw data
+                }
+              } catch (e) {
+                // If not JSON, yield raw data
+                if (eventType != 'metadata') {
                   yield data;
                 }
               }
-            } else if (line.trim().isNotEmpty && !line.startsWith(':')) {
-              // Handle non-SSE formatted responses (plain text chunks)
-              yield line.trim();
             }
           }
         }
