@@ -175,7 +175,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       SizedBox(
                         height: 30,
                       ),
-                      thinkStepper(
+                      ThinkStepper(
                         onTap: (index) {
                           if (index == 0) {
                             setState(() {

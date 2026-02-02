@@ -2,18 +2,18 @@ import 'package:think/main.dart';
 import 'package:flutter/material.dart';
 import '../utils/AppColors.dart';
 
-class thinkStepper extends StatefulWidget {
+class ThinkStepper extends StatefulWidget {
   final int currentInde;
   void Function(int index) onTap;
 
-  thinkStepper({Key? key, this.currentInde = 0, required this.onTap})
+  ThinkStepper({Key? key, this.currentInde = 0, required this.onTap})
       : super(key: key);
 
   @override
-  State<thinkStepper> createState() => _thinkStepperState();
+  State<ThinkStepper> createState() => _ThinkStepperState();
 }
 
-class _thinkStepperState extends State<thinkStepper> {
+class _ThinkStepperState extends State<ThinkStepper> {
   @override
   Widget build(BuildContext context) {
     return Container(

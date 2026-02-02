@@ -44,7 +44,12 @@ class Author {
   String? image;
   bool? following;
 
-  Author({this.username, this.bio, this.image, this.following});
+  Author({
+    this.username,
+    this.bio,
+    this.image,
+    this.following,
+  });
 
   factory Author.fromJson(Map<String, dynamic>? json) {
     return Author(
@@ -93,7 +98,9 @@ class Comment {
   Comment({this.body});
 
   factory Comment.fromJson(Map<String, dynamic>? json) {
-    return Comment(body: json?['body'] as String?);
+    return Comment(
+      body: json?['body'] as String?,
+    );
   }
 
   Map<String, dynamic> toJson() {

@@ -11,19 +11,18 @@ class AllArticlesModel {
   Author? author;
   bool liked = false;
 
-  AllArticlesModel({
-    this.slug,
-    this.title,
-    this.description,
-    this.body,
-    this.tagList,
-    this.createdAt,
-    this.updatedAt,
-    required this.favorited,
-    this.favoritesCount,
-    this.author,
-    required this.liked,
-  });
+  AllArticlesModel(
+      {this.slug,
+      this.title,
+      this.description,
+      this.body,
+      this.tagList,
+      this.createdAt,
+      this.updatedAt,
+      required this.favorited,
+      this.favoritesCount,
+      this.author,
+      required this.liked});
 
   AllArticlesModel.fromJson(Map<String, dynamic> json) {
     slug = json['slug'];
@@ -35,22 +34,24 @@ class AllArticlesModel {
     updatedAt = json['updatedAt'];
     favorited = json['favorited'];
     favoritesCount = json['favoritesCount'];
-    author = json['author'] != null ? Author.fromJson(json['author']) : null;
+    author =
+        json['author'] != null ? new Author.fromJson(json['author']) : null;
+    
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['slug'] = slug;
-    data['title'] = title;
-    data['description'] = description;
-    data['body'] = body;
-    data['tagList'] = tagList;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['favorited'] = favorited;
-    data['favoritesCount'] = favoritesCount;
-    if (author != null) {
-      data['author'] = author!.toJson();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['slug'] = this.slug;
+    data['title'] = this.title;
+    data['description'] = this.description;
+    data['body'] = this.body;
+    data['tagList'] = this.tagList;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    data['favorited'] = this.favorited;
+    data['favoritesCount'] = this.favoritesCount;
+    if (this.author != null) {
+      data['author'] = this.author!.toJson();
     }
     return data;
   }
@@ -72,11 +73,11 @@ class Author {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['username'] = username;
-    data['bio'] = bio;
-    data['image'] = image;
-    data['following'] = following;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['username'] = this.username;
+    data['bio'] = this.bio;
+    data['image'] = this.image;
+    data['following'] = this.following;
     return data;
   }
 }
