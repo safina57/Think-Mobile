@@ -13,6 +13,3 @@ final navigatorKey = {
   MyTabItem.yourfeed: GlobalKey<NavigatorState>(),
   MyTabItem.addarticle: GlobalKey<NavigatorState>(),
 };
-
-final globalNavigationKey = GlobalKey<NavigatorState>();
-// final GlobalKey<NavigatorState> globalNavigationKey = GlobalKey<NavigatorState>();

@@ -25,6 +25,22 @@ class ApiConstant {
   static const ARTICLE_BY_TAG = "$BASE_URL$SUB_URL/articles?tag=";
   /*#11*/
   static const LIKE_ARTICLE = "$BASE_URL$SUB_URL/articles/";
+  /*#12*/
+  static const MY_ARTICLES = "$BASE_URL$SUB_URL/articles";
+  /*#13*/
+  static const MY_FAVORITE_ARTICLES = "$BASE_URL$SUB_URL/articles";
+  /*#14*/
+  static const ADD_ARTICLE = "$BASE_URL$SUB_URL/articles";
+  /*#15*/
+  static const GET_ARTICLE = "$BASE_URL$SUB_URL/articles";
+  /*#16*/
+  static const UPDATE_ARTICLE = "$BASE_URL$SUB_URL/articles";
+  /*#17*/
+  static const USER_PROFILE = "$BASE_URL$SUB_URL/user";
+  /*#18*/
+  static const UPDATE_USER = "$BASE_URL$SUB_URL/user";
+  /*#19*/
+  static const FOLLOW_USER = "$BASE_URL$SUB_URL/profiles/";
 }
 
 const String NO_INTERNET =

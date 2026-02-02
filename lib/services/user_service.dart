@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class UserStateContainer extends StatefulWidget {
   final Widget child;
   final UserData? user;
-  final bool isLoggedIn = false;
+  
   UserStateContainer({Key? key, required this.child, this.user})
     : super(key: key);
 

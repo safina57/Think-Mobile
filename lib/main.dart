@@ -29,29 +29,10 @@ Future<void> main() async {
   }
 
   if (!kIsWeb) {
-    Directory tempDir = await getApplicationDocumentsDirectory();
-
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent, // transparent status bar
-    systemNavigationBarColor: AppColors.white,
-  ));
-
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-    statusBarColor: Colors.transparent, // transparent status bar
-    systemNavigationBarColor: AppColors.white,
-  ));
-
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark.copyWith(
-    statusBarColor: Colors.transparent, // transparent status bar
-    systemNavigationBarColor: AppColors.white,
-  ));
-
-  if (SystemUiOverlayStyle.light == true) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent, // transparent status bar
+      statusBarColor: Colors.transparent,
       systemNavigationBarColor: AppColors.white,
     ));
-  }
 
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,

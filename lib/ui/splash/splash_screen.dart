@@ -23,8 +23,8 @@ class _SplashScreenState extends State<SplashScreen> {
   bool isShow = false;
 
   @override
-  void didChangeDependencies() {
-  
+  void initState() {
+    super.initState();
     Timer(Duration(milliseconds: 2000), () async {
       Box<UserAccessData>? detailModel =
           await hiveStore.isExistUserAccessData();
@@ -35,28 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if (detailModel.values.isEmpty)
         Navigator.pushReplacementNamed(context, LoginScreen.loginUrl);
     });
-
-    super.didChangeDependencies();
   }
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   Timer(Duration(milliseconds: 1800), () async {
-  //     Box<UserAccessData>? detailModel =
-  //         await hiveStore.isExistUserAccessData();
-  //     if (detailModel!.values.isNotEmpty) {
-  //       Navigator.pushNamedAndRemoveUntil(
-  //           context, BaseScreen.baseUrl, (route) => false);
-  //     }
-  //     if (detailModel.values.isEmpty)
-  //       Navigator.pushReplacementNamed(context, LoginScreen.loginUrl);
-  //   });
-  //   // Timer(
-  //   //     Duration(seconds: 1),
-  //   //     () => Navigator.pushReplacement(
-  //   //         context, MaterialPageRoute(builder: (context) => LoginScreen())));
-  // }
 
   
 

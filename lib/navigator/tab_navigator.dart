@@ -39,8 +39,9 @@ class _TabNavigatorState extends State<TabNavigator> {
         }
         
         // Fallback to first route if route not found
+        final firstRoute = routes.values.first;
         return MaterialPageRoute(
-          builder: (context) => routes.values.first(context),
+          builder: (context) => firstRoute(context),
           settings: settings,
         );
       },
