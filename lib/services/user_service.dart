@@ -1,5 +1,5 @@
-
 import 'package:think/model/user_data_model.dart';
+import 'package:think/repository/all_article_repo.dart';
 import 'package:think/utils/message.dart';
 import 'package:flutter/material.dart';
 
@@ -8,13 +8,16 @@ class UserStateContainer extends StatefulWidget {
   final UserData? user;
   final bool isLoggedIn = false;
   UserStateContainer({Key? key, required this.child, this.user})
-      : super(key: key);
+    : super(key: key);
 
   @override
   UserStateContainerState createState() => UserStateContainerState();
   static UserStateContainerState of(BuildContext context) {
-    return (context.dependOnInheritedWidgetOfExactType<
-            InheritedUserStateContainer>() as InheritedUserStateContainer)
+    return (context
+                .dependOnInheritedWidgetOfExactType<
+                  InheritedUserStateContainer
+                >()
+            as InheritedUserStateContainer)
         .data;
   }
 }
@@ -22,7 +25,7 @@ class UserStateContainer extends StatefulWidget {
 class UserStateContainerState extends State<UserStateContainer> {
   UserData? user;
   bool isLoggedIn = false;
-  AllArticlesRepo repo =  AllArticlesImpl();
+  AllArticlesRepo repo = AllArticlesImpl();
   void updateUser({required UserData? userResponseModel}) {
     user = userResponseModel;
     setState(() {
@@ -41,17 +44,18 @@ class UserStateContainerState extends State<UserStateContainer> {
   }
 
   Future<void> initUser() async {
-    repo.getProfileData().then((value) {
-      setState(() {
-        // user = value;
-        isLoggedIn = true;
-      });
-    }, 
-    onError: (error) {
-      CToast.instance.showError(context, error.toString());
-    }).onError((error, stackTrace) {
-      CToast.instance.showError(context, error.toString());
-    });
+    // repo.getProfileData().then((value) {
+    //   setState(() {
+    //     // user = value;
+    //     isLoggedIn = true;
+    //   });
+    // },
+    // onError: (error) {
+    //   CToast.instance.showError(context, error.toString());
+    // }).onError((error, stackTrace) {
+    //   CToast.instance.showError(context, error.toString());
+    // });
+    // TODO: Implement getProfileData in AllArticlesRepo
   }
 
   @override

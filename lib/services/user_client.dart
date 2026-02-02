@@ -13,7 +13,7 @@ class UserClient {
   }
 
   UserClient._internal();
-  
+
   Future<http.Response> doGet(String url, {Map<String, String>? header}) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
     if (userData == null) {
@@ -21,7 +21,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
     if (header != null) {
       head.addAll(header);
@@ -29,29 +29,36 @@ class UserClient {
     return http.get(Uri.parse(url), headers: head);
   }
 
-  Future<http.Response> doPost(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
+  Future<http.Response> doPost(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
     if (userData == null) {
       return http.Response("{'msg':'No user found'}", 404);
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
     if (header != null) {
       head.addAll(header);
     }
 
     try {
-      http.Response response =
-          await http.post(Uri.parse(url), body: body, headers: head);
+      http.Response response = await http.post(
+        Uri.parse(url),
+        body: body,
+        headers: head,
+      );
       if (response.statusCode != 403) {
         return response;
       } else {
         throw UnAuthorizedException(
-            message: response.statusCode.toString(),
-            statusCode: response.statusCode);
+          message: response.statusCode.toString(),
+          statusCode: response.statusCode,
+        );
       }
     } on UnAuthorizedException catch (e) {
       userData.close();
@@ -59,14 +66,17 @@ class UserClient {
     }
   }
 
-   Future<http.Response> doDelete(String url, {Map<String, String>? header}) async {
+  Future<http.Response> doDelete(
+    String url, {
+    Map<String, String>? header,
+  }) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
     if (userData == null) {
       return http.Response("{'msg':'No user found'}", 404);
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
     if (header != null) {
       head.addAll(header);
@@ -74,8 +84,12 @@ class UserClient {
     return http.delete(Uri.parse(url), headers: head);
   }
 
-  Future<http.Response> doPostArticle(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
+  // TODO: Implement ArticleModel and Article classes before using this method
+  Future<http.Response> doPostArticle(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
 
     if (userData == null) {
@@ -84,106 +98,21 @@ class UserClient {
 
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
 
     if (header != null) {
       head.addAll(header);
     }
 
-    ArticleModel newArticleModel = ArticleModel(
-      article: Article(
-        title: body.values.first["title"],
-        description: body.values.first["description"],
-        body: body.values.first["body"],
-        tagList: body.values.first["tagList"],
-      ),
-    );
-
-    try {
-      http.Response response = await http.post(
-        Uri.parse(url),
-        body: jsonEncode(newArticleModel.toJson()),
-        headers: head,
-      );
-
-      dynamic jsonData = jsonDecode(response.body);
-      if (response.statusCode != 403 && response.statusCode != 401) {
-        return response;
-      } else {
-        throw UnAuthorizedException(
-          message: jsonData['message'] ?? "Session Expired..!".toString(),
-          statusCode: response.statusCode,
-        );
-      }
-    } on UnAuthorizedException catch (e) {
-      hiveStore.clossSession();
-      return http.Response('{"message":"${e.message}"}', e.statusCode);
-    }
-  }
-
-  Future<http.Response> doUpdateArticle(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
-    Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
-    if (userData == null) {
-      return http.Response("{'msg':'No user found'}", 404);
-    }
-
-    Map<String, String> head = {
-      "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
-    };
-
-    if (header != null) {
-      head.addAll(header);
-    }
-
-    ArticleModel newArticleModel = ArticleModel(
-      article: Article(
-        title: body.values.first["title"],
-        description: body.values.first["description"],
-        body: body.values.first["body"],
-        tagList: body.values.first["tagList"],
-      ),
-    );
-    try {
-      http.Response response = await http.put(
-        Uri.parse(url),
-        body: jsonEncode(newArticleModel.toJson()),
-        headers: head,
-      );
-
-      dynamic jsonData = jsonDecode(response.body);
-      if (response.statusCode != 403 && response.statusCode != 401) {
-        return response;
-      } else {
-        throw UnAuthorizedException(
-          message: jsonData['message'] ?? "Session Expired..!".toString(),
-          statusCode: response.statusCode,
-        );
-      }
-    } on UnAuthorizedException catch (e) {
-      hiveStore.clossSession();
-      return http.Response('{"message":"${e.message}"}', e.statusCode);
-    }
-  }
-
-  Future<http.Response> doPostComment(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
-    Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
-    if (userData == null) {
-      return http.Response("{'msg':'No user found'}", 404);
-    }
-
-    Map<String, String> head = {
-      "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
-    };
-
-    if (header != null) {
-      head.addAll(header);
-    }
-
+    // ArticleModel newArticleModel = ArticleModel(
+    //   article: Article(
+    //     title: body.values.first["title"],
+    //     description: body.values.first["description"],
+    //     body: body.values.first["body"],
+    //     tagList: body.values.first["tagList"],
+    //   ),
+    // );
 
     try {
       http.Response response = await http.post(
@@ -207,8 +136,101 @@ class UserClient {
     }
   }
 
-  Future<http.Response> doUpdateProfile(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
+  Future<http.Response> doUpdateArticle(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
+    Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
+    if (userData == null) {
+      return http.Response("{'msg':'No user found'}", 404);
+    }
+
+    Map<String, String> head = {
+      "content-type": "application/json",
+      "Authorization": "Bearer ${userData.values.last.token}",
+    };
+
+    if (header != null) {
+      head.addAll(header);
+    }
+
+    // ArticleModel newArticleModel = ArticleModel(
+    //   article: Article(
+    //     title: body.values.first["title"],
+    //     description: body.values.first["description"],
+    //     body: body.values.first["body"],
+    //     tagList: body.values.first["tagList"],
+    //   ),
+    // );
+    try {
+      http.Response response = await http.put(
+        Uri.parse(url),
+        body: jsonEncode(body),
+        headers: head,
+      );
+
+      dynamic jsonData = jsonDecode(response.body);
+      if (response.statusCode != 403 && response.statusCode != 401) {
+        return response;
+      } else {
+        throw UnAuthorizedException(
+          message: jsonData['message'] ?? "Session Expired..!".toString(),
+          statusCode: response.statusCode,
+        );
+      }
+    } on UnAuthorizedException catch (e) {
+      hiveStore.clossSession();
+      return http.Response('{"message":"${e.message}"}', e.statusCode);
+    }
+  }
+
+  Future<http.Response> doPostComment(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
+    Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
+    if (userData == null) {
+      return http.Response("{'msg':'No user found'}", 404);
+    }
+
+    Map<String, String> head = {
+      "content-type": "application/json",
+      "Authorization": "Bearer ${userData.values.last.token}",
+    };
+
+    if (header != null) {
+      head.addAll(header);
+    }
+
+    try {
+      http.Response response = await http.post(
+        Uri.parse(url),
+        body: jsonEncode(body),
+        headers: head,
+      );
+
+      dynamic jsonData = jsonDecode(response.body);
+      if (response.statusCode != 403 && response.statusCode != 401) {
+        return response;
+      } else {
+        throw UnAuthorizedException(
+          message: jsonData['message'] ?? "Session Expired..!".toString(),
+          statusCode: response.statusCode,
+        );
+      }
+    } on UnAuthorizedException catch (e) {
+      hiveStore.clossSession();
+      return http.Response('{"message":"${e.message}"}', e.statusCode);
+    }
+  }
+
+  Future<http.Response> doUpdateProfile(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
     // print("TOKEN IS :: ${userData!.values.last.token}");
     if (userData == null) {
@@ -216,25 +238,25 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
 
     if (header != null) {
       head.addAll(header);
     }
-    ProfileModel profileModel = ProfileModel(
-      user: User(
-        email: body.values.first['email'],
-        username: body.values.first["username"],
-        bio: body.values.first["bio"],
-        image: body.values.first['image'],
-        password: body.values.first['password'],
-      ),
-    );
+    // ProfileModel profileModel = ProfileModel(
+    //   user: User(
+    //     email: body.values.first['email'],
+    //     username: body.values.first["username"],
+    //     bio: body.values.first["bio"],
+    //     image: body.values.first['image'],
+    //     password: body.values.first['password'],
+    //   ),
+    // );
     try {
       http.Response response = await http.put(
         Uri.parse(url),
-        body: jsonEncode(profileModel.toJson()),
+        body: jsonEncode({"user": body.values.first}),
         headers: head,
       );
       // print("profile updated data is =====> ${response.body}");
@@ -253,8 +275,11 @@ class UserClient {
     }
   }
 
-  Future<http.Response> doChangePassword(String url, Map<String, dynamic> body,
-      {Map<String, String>? header}) async {
+  Future<http.Response> doChangePassword(
+    String url,
+    Map<String, dynamic> body, {
+    Map<String, String>? header,
+  }) async {
     Box<UserAccessData>? userData = await hiveStore.isExistUserAccessData();
     // print("TOKEN IS :: ${userData!.values.last.token}");
     if (userData == null) {
@@ -262,21 +287,19 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}"
+      "Authorization": "Bearer ${userData.values.last.token}",
     };
     if (header != null) {
       head.addAll(header);
     }
-    ProfileModel profileModel = ProfileModel(
-      user: User(
-        password: body.values.first['password'],
-      ),
-    );
+    // ProfileModel profileModel = ProfileModel(
+    //   user: User(password: body.values.first['password']),
+    // );
 
     try {
       http.Response response = await http.put(
         Uri.parse(url),
-        body: jsonEncode(profileModel.toJson()),
+        body: jsonEncode({"user": body.values.first}),
         headers: head,
       );
       // print("password updated data is =====> ${response.body}");

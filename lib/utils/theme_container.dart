@@ -3,11 +3,8 @@ import 'package:think/utils/responsive.dart';
 import 'package:flutter/material.dart';
 
 class ThemeContainer extends StatelessWidget {
-  ThemeContainer({
-    Key? key,
-    required this.child,
-    this.screenSize,
-  }) : super(key: key);
+  ThemeContainer({Key? key, required this.child, this.screenSize})
+    : super(key: key);
   Widget child;
   var screenSize;
 
@@ -15,18 +12,12 @@ class ThemeContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Responsive.isSmallScreen(context)
         ? Container(
-            height: 760,
-            width: 700,
+            width: double.infinity,
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.of(context).size.height,
+            ),
             decoration: BoxDecoration(
               color: AppColors.white2,
-              // gradient: LinearGradient(
-              //   begin: Alignment.topLeft,
-              //   end: Alignment.bottomRight,
-              //   colors: [
-              //     Color.fromARGB(255, 255, 255, 255),
-              //     Color.fromARGB(255, 255, 255, 255),
-              //   ],
-              // ),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomCenter,
@@ -41,53 +32,40 @@ class ThemeContainer extends StatelessWidget {
             ),
             child: child,
           )
-        : SingleChildScrollView(
-            child: Container(
-              height: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                color: AppColors.black,
+        : Container(
+            width: double.infinity,
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.of(context).size.height,
+            ),
+            decoration: BoxDecoration(color: AppColors.white2),
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: 30,
+                bottom: 30,
+                left: screenSize.width / 3,
+                right: screenSize.width / 3,
               ),
-              child: Padding(
-                padding: EdgeInsets.only(
-                  top: 30,
-                  left: screenSize.width / 3,
-                  right: screenSize.width / 3,
+              child: Container(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.of(context).size.height - 60,
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      height: 760,
-                      width: 700,
-                      decoration: BoxDecoration(
-                        color: AppColors.white2,
-                        borderRadius: BorderRadius.circular(10),
-                        // gradient: LinearGradient(
-                        //   begin: Alignment.topCenter,
-                        //   end: Alignment.bottomCenter,
-                        //   colors: [
-                        //     AppColors.white2,
-                        //     AppColors.white2,
-                        //     AppColors.white2,
-                        //     Colors.black,
-                        //   ],
-                        // ),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Color.fromARGB(255, 204, 224, 207),
-                            Color.fromARGB(255, 223, 233, 225),
-                            Color.fromARGB(255, 234, 239, 236),
-                            Color.fromARGB(255, 223, 233, 225),
-                            Color.fromARGB(255, 204, 224, 207),
-                          ],
-                        ),
-                      ),
-                      child: child,
-                    ),
-                  ],
+                width: 700,
+                decoration: BoxDecoration(
+                  color: AppColors.white2,
+                  borderRadius: BorderRadius.circular(10),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color.fromARGB(255, 204, 224, 207),
+                      Color.fromARGB(255, 223, 233, 225),
+                      Color.fromARGB(255, 234, 239, 236),
+                      Color.fromARGB(255, 223, 233, 225),
+                      Color.fromARGB(255, 204, 224, 207),
+                    ],
+                  ),
                 ),
+                child: child,
               ),
             ),
           );
