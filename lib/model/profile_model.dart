@@ -41,11 +41,11 @@ class User {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['email'] = this.email;
-    data['username'] = this.username;
-    data['bio'] = this.bio;
-    data['image'] = this.image;
-    data['password'] = this.password;
+    if (this.email != null) data['email'] = this.email;
+    if (this.username != null) data['username'] = this.username;
+    if (this.bio != null) data['bio'] = this.bio;
+    if (this.image != null) data['image'] = this.image;
+    if (this.password != null) data['password'] = this.password;
     return data;
   }
 }

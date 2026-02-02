@@ -14,6 +14,8 @@ abstract class AllArticlesRepo {
   Future<List<AllArticlesModel>> getAllArticlesData({int offset, int limit});
   Future<List<AllArticlesModel>> getYourFeedData({int offset, int limit});
   Future<List<AllArticlesModel>> getMyArticles(int offset, int limit);
+  Future<List<AllArticlesModel>> getArticlesByAuthor(String author, int offset, int limit);
+  Future<List<AllArticlesModel>> getFavoritedArticlesByUser(String username, int offset, int limit);
   Future<bool> deleteArticle(String slug);
   Future<List<AllArticlesModel>> getMyFavoriteArticles(int offset, int limit);
   Future<dynamic> addNewArticle(ArticleModel newArticleModel);
@@ -23,6 +25,7 @@ abstract class AllArticlesRepo {
   Future<List<CommentModel>> getComment(String slug);
   Future<int> deleteComment(int commentId, String slug);
   Future<List<ProfileModel>> getProfileData();
+  Future<ProfileModel> getUserProfile(String username);
   Future<dynamic> updateProfile(ProfileModel profileModel);
   Future<dynamic> changePassword(ProfileModel profileModel);
   Future<dynamic> fetchAllTags();
@@ -79,7 +82,7 @@ class AllArticlesImpl extends AllArticlesRepo {
   Future<List<AllArticlesModel>> getMyArticles(int offset, int limit) async {
     Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
     String url = ApiConstant.MY_ARTICLES +
-        "${detailModel?.values.first.userName}" +
+        "?author=${detailModel?.values.first.userName}" +
         "&offset=$offset&limit=$limit";
     // print(url);
     http.Response response = await UserClient.instance.doGet(url);
@@ -101,7 +104,7 @@ class AllArticlesImpl extends AllArticlesRepo {
       int offset, int limit) async {
     Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
     String url = ApiConstant.MY_FAVORITE_ARTICLES +
-        "${detailModel?.values.first.userName}" +
+        "?favorited=${detailModel?.values.first.userName}" +
         "&offset=$offset&limit=$limit";
     http.Response response = await UserClient.instance.doGet(url);
     Map<String, dynamic> jsonData = json.decode(response.body);
@@ -112,6 +115,82 @@ class AllArticlesImpl extends AllArticlesRepo {
       return s;
     } else {
       throw Exception();
+    }
+  }
+
+  @override
+  Future<List<AllArticlesModel>> getArticlesByAuthor(
+      String author, int offset, int limit) async {
+    try {
+      String url = ApiConstant.ALL_ARTICLES +
+          "?author=$author&offset=$offset&limit=$limit";
+      print('[getArticlesByAuthor] URL: $url');
+      http.Response response = await UserClient.instance.doGet(url);
+      print('[getArticlesByAuthor] Status: ${response.statusCode}');
+      print('[getArticlesByAuthor] Body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        List<dynamic> data = jsonData["articles"];
+        List<AllArticlesModel> s =
+            List.from((data).map((e) => AllArticlesModel.fromJson(e)));
+        print('[getArticlesByAuthor] Parsed ${s.length} articles');
+        return s;
+      } else {
+        throw Exception('Failed to load articles: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('[getArticlesByAuthor] Error: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<AllArticlesModel>> getFavoritedArticlesByUser(
+      String username, int offset, int limit) async {
+    try {
+      String url = ApiConstant.ALL_ARTICLES +
+          "?favorited=$username&offset=$offset&limit=$limit";
+      print('[getFavoritedArticlesByUser] URL: $url');
+      http.Response response = await UserClient.instance.doGet(url);
+      print('[getFavoritedArticlesByUser] Status: ${response.statusCode}');
+      print('[getFavoritedArticlesByUser] Body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        List<dynamic> data = jsonData["articles"];
+        List<AllArticlesModel> s =
+            List.from((data).map((e) => AllArticlesModel.fromJson(e)));
+        print('[getFavoritedArticlesByUser] Parsed ${s.length} articles');
+        return s;
+      } else {
+        throw Exception('Failed to load favorited articles: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('[getFavoritedArticlesByUser] Error: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<ProfileModel> getUserProfile(String username) async {
+    String url = ApiConstant.BASE_URL + ApiConstant.SUB_URL + "/profiles/$username";
+    http.Response response = await UserClient.instance.doGet(url);
+    Map<String, dynamic> jsonData = json.decode(response.body);
+    if (response.statusCode == 200) {
+      // Profile endpoint returns {"profile": {...}}
+      Map<String, dynamic> profileData = jsonData["profile"];
+      // Convert profile format to user format for ProfileModel
+      ProfileModel profile = ProfileModel(
+        user: User(
+          username: profileData['username'],
+          bio: profileData['bio'],
+          image: profileData['image'],
+        ),
+      );
+      return profile;
+    } else {
+      throw Exception('Failed to load profile');
     }
   }
 
@@ -141,7 +220,10 @@ class AllArticlesImpl extends AllArticlesRepo {
     //       .replaceAll('"', '');
     // }
     if (response.statusCode == 201) {
-      // dynamic jsonData = jsonDecode(response.body);
+      // Return the created article's slug
+      if (jsonData['article'] != null && jsonData['article']['slug'] != null) {
+        return jsonData['article']['slug'] as String;
+      }
       return response.reasonPhrase.toString();
     } else if (response.statusCode == 403) {
       throw message;
@@ -218,21 +300,27 @@ class AllArticlesImpl extends AllArticlesRepo {
   }
 
   Future<List<CommentModel>> getComment(String slug) async {
-    String url =
-        ApiConstant.BASE_COMMENT_URL + "/${slug}" + ApiConstant.END_COMMENT_URL;
-    // print(url);
-    http.Response response = await UserClient.instance.doGet(url);
-    Map<String, dynamic> jsonData = json.decode(response.body);
-    // dynamic jsonData =jsonDecode(response.body);
-    if (response.statusCode == 200) {
-      // dynamic data = jsonDecode(jsonData);
-      List<dynamic> data = jsonData["comments"];
-      // print(data);
-      List<CommentModel> s = List<CommentModel>.from(
-          data.map((e) => CommentModel.fromJson(e as Map<String, dynamic>)));
-      return s;
-    } else {
-      throw Exception();
+    try {
+      String url =
+          ApiConstant.BASE_COMMENT_URL + "/${slug}" + ApiConstant.END_COMMENT_URL;
+      print('[getComment] URL: $url');
+      http.Response response = await UserClient.instance.doGet(url);
+      print('[getComment] Status: ${response.statusCode}');
+      print('[getComment] Body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        List<dynamic> data = jsonData["comments"];
+        List<CommentModel> s = List<CommentModel>.from(
+            data.map((e) => CommentModel.fromJson(e as Map<String, dynamic>)));
+        print('[getComment] Parsed ${s.length} comments');
+        return s;
+      } else {
+        throw Exception('Failed to load comments: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('[getComment] Error: $e');
+      rethrow;
     }
   }
 
@@ -372,7 +460,7 @@ class AllArticlesImpl extends AllArticlesRepo {
       Uri.parse(url),
       headers: {
         "content-type": "application/json",
-        "Authorization": "Bearer ${detailModel!.values.first.token}"
+        "Authorization": "Token ${detailModel!.values.first.token}"
       },
     );
     // print(response.body);
@@ -404,7 +492,7 @@ class AllArticlesImpl extends AllArticlesRepo {
       Uri.parse(url),
       headers: {
         "content-type": "application/json",
-        "Authorization": "Bearer ${detailModel!.values.first.token}"
+        "Authorization": "Token ${detailModel!.values.first.token}"
       },
     );
     // print(response.body);

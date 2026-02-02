@@ -3,8 +3,11 @@ import 'package:equatable/equatable.dart';
 abstract class MyArticlesEvent extends Equatable {}
 
 class FetchMyArticlesEvent extends MyArticlesEvent {
+  final String? username; // If null, fetch current user's articles
+  FetchMyArticlesEvent({this.username});
+
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [username];
 }
 
 class DeleteMyArticlesEvent extends MyArticlesEvent {

@@ -60,10 +60,117 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Think',
         theme: ThemeData(
-            useMaterial3: false,
-            colorScheme: ColorScheme.fromSwatch()
-                .copyWith(secondary: AppColors.white2, primary: AppColors.white),
+          useMaterial3: false,
+          primaryColor: AppColors.primary500,
+          scaffoldBackgroundColor: AppColors.scaffold_background,
+          colorScheme: ColorScheme.light(
+            primary: AppColors.primary500,
+            primaryContainer: AppColors.primary700,
+            secondary: AppColors.primary400,
+            secondaryContainer: AppColors.primary100,
+            surface: AppColors.surface50,
+            error: AppColors.error500,
+            onPrimary: Colors.white,
+            onSecondary: Colors.white,
+            onSurface: AppColors.textPrimary,
+            onError: Colors.white,
+          ),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Colors.white,
+            foregroundColor: AppColors.textPrimary,
+            elevation: 0,
+            iconTheme: IconThemeData(color: AppColors.textPrimary),
+            titleTextStyle: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              fontFamily: ThinkFontFamily.robotoMedium,
             ),
+          ),
+          cardTheme: CardThemeData(
+            color: AppColors.cardBackground,
+            elevation: 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary500,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            ),
+          ),
+          outlinedButtonTheme: OutlinedButtonThemeData(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.primary500,
+              side: const BorderSide(color: AppColors.primary500),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            ),
+          ),
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primary500,
+            ),
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: AppColors.surface50,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: AppColors.slate200),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: AppColors.slate200),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: AppColors.primary500, width: 2),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: AppColors.error500),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            hintStyle: const TextStyle(color: AppColors.textTertiary),
+          ),
+          dividerTheme: const DividerThemeData(
+            color: AppColors.divider,
+            thickness: 1,
+          ),
+          chipTheme: ChipThemeData(
+            backgroundColor: AppColors.slate100,
+            selectedColor: AppColors.primary100,
+            labelStyle: const TextStyle(color: AppColors.textSecondary),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          floatingActionButtonTheme: const FloatingActionButtonThemeData(
+            backgroundColor: AppColors.primary500,
+            foregroundColor: Colors.white,
+          ),
+          bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+            backgroundColor: Colors.white,
+            selectedItemColor: AppColors.primary500,
+            unselectedItemColor: AppColors.textTertiary,
+          ),
+          snackBarTheme: SnackBarThemeData(
+            backgroundColor: AppColors.slate800,
+            contentTextStyle: const TextStyle(color: Colors.white),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        ),
         navigatorObservers: [FlutterSmartDialog.observer],
         builder: FlutterSmartDialog.init(),
         initialRoute: SplashScreen.splashUrl,

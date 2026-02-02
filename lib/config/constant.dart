@@ -39,6 +39,9 @@ class ApiConstant {
   static const UPDATE_USER = "$BASE_URL$SUB_URL/user";
   /*#19*/
   static const FOLLOW_USER = "$BASE_URL$SUB_URL/profiles/";
+  /*#20*/
+  static const ARTICLE_ANSWER = "$BASE_URL$SUB_URL/articles/";
+  // Usage: ARTICLE_ANSWER + "{slug}" + "/answer" (POST, streaming)
 }
 
 const String NO_INTERNET =

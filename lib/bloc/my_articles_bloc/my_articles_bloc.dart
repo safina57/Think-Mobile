@@ -21,8 +21,18 @@ class MyArticlesBloc extends Bloc<MyArticlesEvent, MyArticlesState> {
     try {
       offset = 0;
       emit(MyArticlesLoadingState());
-      List<AllArticlesModel> myArticleslist =
-          (await repo.getMyArticles(offset, limit)).cast<AllArticlesModel>();
+      List<AllArticlesModel> myArticleslist;
+
+      if (event.username != null) {
+        // Fetch articles by specific author
+        myArticleslist = (await repo.getArticlesByAuthor(event.username!, offset, limit))
+            .cast<AllArticlesModel>();
+      } else {
+        // Fetch current user's articles
+        myArticleslist = (await repo.getMyArticles(offset, limit))
+            .cast<AllArticlesModel>();
+      }
+
       if (myArticleslist.isEmpty) {
         emit(NoMyArticlesState());
       } else {
