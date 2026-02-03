@@ -261,22 +261,10 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
               if (state is AddCommentSuccessState) {
                 print('[ArticleDetail] Comment posted successfully, clearing and refreshing');
                 _commentController.clear();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Comment posted'),
-                    backgroundColor: AppColors.primary500,
-                  ),
-                );
                 print('[ArticleDetail] Calling _fetchComments()');
                 _fetchComments();
               } else if (state is AddCommentErroeState) {
                 print('[ArticleDetail] Comment error: ${state.msg}');
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.msg),
-                    backgroundColor: AppColors.error500,
-                  ),
-                );
               }
             },
           ),
@@ -299,44 +287,23 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                 print('[ArticleDetail] UI state updated - isFavorited: $isFavorited, count: $favoritesCount');
               } else if (state is LikeErrorState) {
                 print('[ArticleDetail] Like error: ${state.msg}');
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.msg),
-                    backgroundColor: AppColors.error500,
-                  ),
-                );
               }
             },
           ),
           BlocListener<FollowBloc, FollowState>(
             listener: (context, state) {
               if (state is FollowSuccessState) {
+                print('[ArticleDetail] Now following ${article?.author?.username}');
                 setState(() {
                   isFollowing = true;
                 });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Now following ${article?.author?.username}'),
-                    backgroundColor: AppColors.primary500,
-                  ),
-                );
               } else if (state is UnFollowSuccessState) {
+                print('[ArticleDetail] Unfollowed ${article?.author?.username}');
                 setState(() {
                   isFollowing = false;
                 });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Unfollowed ${article?.author?.username}'),
-                    backgroundColor: AppColors.slate600,
-                  ),
-                );
               } else if (state is FollowErrorState) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.msg),
-                    backgroundColor: AppColors.error500,
-                  ),
-                );
+                print('[ArticleDetail] Follow error: ${state.msg}');
               }
             },
           ),

@@ -146,26 +146,14 @@ class _GlobalFeedScreenState extends State<GlobalFeedScreen> {
                   BlocListener<LikeBloc, LikeState>(
                     listener: (context, likeState) {
                       if (likeState is LikeSuccessState) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Article liked!'),
-                            backgroundColor: AppColors.primary500,
-                            duration: Duration(seconds: 1),
-                          ),
-                        );
+                        print('[GlobalFeed] Article liked, refreshing feed');
                         if (selectedTag == null) {
                           allArticlesBloc.add(FetchAllArticlesEvent());
                         } else {
                           tagsBloc.add(FetchSearchTagEvent(title: selectedTag!));
                         }
                       } else if (likeState is RemoveLikeSuccessState) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Article unliked!'),
-                            backgroundColor: AppColors.slate600,
-                            duration: Duration(seconds: 1),
-                          ),
-                        );
+                        print('[GlobalFeed] Article unliked, refreshing feed');
                         if (selectedTag == null) {
                           allArticlesBloc.add(FetchAllArticlesEvent());
                         } else {

@@ -114,30 +114,13 @@ class _YourFeedScreenState extends State<YourFeedScreen> {
               child: BlocListener<LikeBloc, LikeState>(
                 listener: (context, likeState) {
                   if (likeState is LikeSuccessState) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Article liked!'),
-                        backgroundColor: AppColors.primary500,
-                        duration: Duration(seconds: 1),
-                      ),
-                    );
+                    print('[YourFeed] Article liked, refreshing feed');
                     feedBloc.add(FetchFeedEvent());
                   } else if (likeState is RemoveLikeSuccessState) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Article unliked!'),
-                        backgroundColor: AppColors.slate600,
-                        duration: Duration(seconds: 1),
-                      ),
-                    );
+                    print('[YourFeed] Article unliked, refreshing feed');
                     feedBloc.add(FetchFeedEvent());
                   } else if (likeState is LikeErrorState) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(likeState.msg),
-                        backgroundColor: AppColors.error500,
-                      ),
-                    );
+                    print('[YourFeed] Like error: ${likeState.msg}');
                   }
                 },
                 child: Column(

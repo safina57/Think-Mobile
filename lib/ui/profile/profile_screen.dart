@@ -200,32 +200,17 @@ class _ProfileScreenState extends State<ProfileScreen>
           BlocListener<FollowBloc, FollowState>(
             listener: (context, state) {
               if (state is FollowSuccessState) {
+                print('[Profile] Now following $displayUsername');
                 setState(() {
                   isFollowing = true;
                 });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Now following $displayUsername'),
-                    backgroundColor: AppColors.primary500,
-                  ),
-                );
               } else if (state is UnFollowSuccessState) {
+                print('[Profile] Unfollowed $displayUsername');
                 setState(() {
                   isFollowing = false;
                 });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Unfollowed $displayUsername'),
-                    backgroundColor: AppColors.slate600,
-                  ),
-                );
               } else if (state is FollowErrorState) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.msg),
-                    backgroundColor: AppColors.error500,
-                  ),
-                );
+                print('[Profile] Follow error: ${state.msg}');
               }
             },
           ),
