@@ -16,16 +16,21 @@ class LikeBloc extends Bloc<LikeEvent, LikeState> {
     Emitter<LikeState> emit,
   ) async {
     try {
+      print('[LikeBloc] Liking article: ${event.slug}');
       emit(LikeLoadingState());
       dynamic data = await repo.likeArticle(event.slug);
+      print('[LikeBloc] Like result: $data');
       if (data == true) {
+        print('[LikeBloc] Emitting LikeSuccessState');
         emit(
           LikeSuccessState(msg: "Item added successfully in favourite list"),
         );
       }
     } on SocketException {
+      print('[LikeBloc] No internet');
       emit(LikeNoInternetState());
     } catch (e) {
+      print('[LikeBloc] Error: $e');
       emit(LikeErrorState(msg: e.toString()));
     }
   }
@@ -35,9 +40,12 @@ class LikeBloc extends Bloc<LikeEvent, LikeState> {
     Emitter<LikeState> emit,
   ) async {
     try {
+      print('[LikeBloc] Unliking article: ${event.slug}');
       emit(LikeLoadingState());
       dynamic data = await repo.removeLikeArticle(event.slug);
+      print('[LikeBloc] Unlike result: $data');
       if (data == true) {
+        print('[LikeBloc] Emitting RemoveLikeSuccessState');
         emit(
           RemoveLikeSuccessState(
             msg: "Item removed successfully in favourite list",
@@ -45,8 +53,10 @@ class LikeBloc extends Bloc<LikeEvent, LikeState> {
         );
       }
     } on SocketException {
+      print('[LikeBloc] No internet');
       emit(LikeNoInternetState());
     } catch (e) {
+      print('[LikeBloc] Error: $e');
       emit(LikeErrorState(msg: e.toString()));
     }
   }

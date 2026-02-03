@@ -7,6 +7,7 @@ import 'package:think/bloc/register_bloc/register_bloc.dart';
 import 'package:think/repository/all_article_repo.dart';
 import 'package:think/repository/auth_repo.dart';
 import 'package:think/ui/add_article/add_article_screen.dart';
+import 'package:think/ui/add_article/add_article_tab.dart';
 import 'package:think/ui/article_detail/article_detail_screen.dart';
 import 'package:think/ui/article_editor/article_editor_screen.dart';
 import 'package:think/ui/feed/global_feed.dart';
@@ -37,7 +38,7 @@ class CRoutes {
         create: (context) => FeedBloc(repo: AllArticlesImpl()),
         child: YourFeedScreen(),
       ),
-      2: const ArticleEditorScreen(), // Show editor directly on Add Article tab
+      2: const AddArticleTab(), // Landing page with create button
     };
 
     return {'/': (context) => routeName[index]!};

@@ -102,10 +102,10 @@ class _ArticleEditorScreenState extends State<ArticleEditorScreen> {
                 (route) => false,
               );
             } else {
-              // Create mode - replace editor with article detail
-              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
+              // Create mode - close editor and navigate to article detail
+              Navigator.of(context).pop(); // Close editor
+              Navigator.of(context, rootNavigator: true).pushNamed(
                 '/article/detail',
-                (route) => route.settings.name == BaseScreen.baseUrl,
                 arguments: {'slug': state.newSlug},
               );
             }
