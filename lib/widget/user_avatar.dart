@@ -18,10 +18,7 @@ class UserAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Check if image URL is valid and not empty
-    final hasValidImage = imageUrl != null &&
-                         imageUrl!.isNotEmpty &&
-                         !imageUrl!.startsWith('http://localhost') &&
-                         !imageUrl!.startsWith('http://127.0.0.1');
+    final hasValidImage = imageUrl != null && imageUrl!.isNotEmpty;
 
     return CircleAvatar(
       radius: radius,

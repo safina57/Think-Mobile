@@ -64,8 +64,10 @@ class _ArticleChatPopupState extends State<ArticleChatPopup>
   }
 
   void _toggleChat() {
+    print('[ArticleChatPopup] Toggle chat clicked, current state: $_isExpanded');
     setState(() {
       _isExpanded = !_isExpanded;
+      print('[ArticleChatPopup] New state: $_isExpanded');
       if (_isExpanded) {
         _animationController.forward();
       } else {
@@ -165,6 +167,7 @@ class _ArticleChatPopupState extends State<ArticleChatPopup>
 
   @override
   Widget build(BuildContext context) {
+    print('[ArticleChatPopup] Building, isExpanded: $_isExpanded');
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -392,15 +395,29 @@ class _ArticleChatPopupState extends State<ArticleChatPopup>
           ),
 
         // FAB
-        FloatingActionButton(
-          onPressed: _toggleChat,
-          backgroundColor: AppColors.primary500,
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child: Icon(
-              _isExpanded ? Icons.close : Icons.smart_toy_outlined,
-              key: ValueKey(_isExpanded),
-              color: Colors.white,
+        Material(
+          elevation: 6,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          color: AppColors.primary500,
+          child: InkWell(
+            onTap: () {
+              print('[ArticleChatPopup] FAB clicked!');
+              _toggleChat();
+            },
+            child: Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: Icon(
+                  _isExpanded ? Icons.close : Icons.smart_toy_outlined,
+                  key: ValueKey(_isExpanded),
+                  color: Colors.white,
+                  size: 28,
+                ),
+              ),
             ),
           ),
         ),

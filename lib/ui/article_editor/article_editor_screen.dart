@@ -5,6 +5,7 @@ import 'package:think/bloc/article_editor_bloc/article_editor_event.dart';
 import 'package:think/bloc/article_editor_bloc/article_editor_state.dart';
 import 'package:think/main.dart';
 import 'package:think/repository/all_article_repo.dart';
+import 'package:think/ui/base/base_screen.dart';
 import 'package:think/utils/AppColors.dart';
 
 class ArticleEditorScreen extends StatefulWidget {
@@ -94,17 +95,19 @@ class _ArticleEditorScreenState extends State<ArticleEditorScreen> {
               _tags = List.from(state.tagList);
             });
           } else if (state is ArticleEditorSuccessState) {
-            // If we have a new slug (created article), navigate to article detail
-            if (state.newSlug != null && !isEditMode) {
-              // Pop current screen first, then navigate to article detail
-              Navigator.of(context).pop();
-              Navigator.of(context, rootNavigator: true).pushNamed(
-                '/article/detail',
-                arguments: {'slug': state.newSlug},
+            if (isEditMode) {
+              // Edit mode - navigate back to home/base
+              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
+                BaseScreen.baseUrl,
+                (route) => false,
               );
             } else {
-              // Edit mode - just go back
-              Navigator.of(context).pop(true);
+              // Create mode - replace editor with article detail
+              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
+                '/article/detail',
+                (route) => route.settings.name == BaseScreen.baseUrl,
+                arguments: {'slug': state.newSlug},
+              );
             }
           } else if (state is ArticleEditorErrorState) {
             ScaffoldMessenger.of(context).showSnackBar(

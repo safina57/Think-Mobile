@@ -244,14 +244,14 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
           ),
           BlocListener<CommentBloc, CommentState>(
             listener: (context, state) {
-              if (state is DeleteCommentSuccessState) {
+              // DeleteCommentSuccessState is handled by auto-refetch in bloc
+              if (state is DeleteCommentErrorState) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Comment deleted'),
-                    backgroundColor: AppColors.primary500,
+                  SnackBar(
+                    content: Text(state.msg),
+                    backgroundColor: AppColors.error500,
                   ),
                 );
-                _fetchComments();
               }
             },
           ),

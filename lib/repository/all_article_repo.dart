@@ -507,7 +507,6 @@ class AllArticlesImpl extends AllArticlesRepo {
           "content-type": "application/json",
           "Authorization": "Token ${detailModel.values.first.token}"
         },
-        body: jsonEncode({}), // Send empty JSON body
       );
 
       print('[likeArticle] Status: ${response.statusCode}');
@@ -559,7 +558,6 @@ class AllArticlesImpl extends AllArticlesRepo {
           "content-type": "application/json",
           "Authorization": "Token ${detailModel.values.first.token}"
         },
-        body: jsonEncode({}), // Send empty JSON body
       );
 
       print('[followUser] Status: ${response.statusCode}');

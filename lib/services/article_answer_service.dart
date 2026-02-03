@@ -72,7 +72,7 @@ class ArticleAnswerService {
               }
             }
 
-            // Skip metadata events, process only data events
+            // Skip metadata events and [DONE] marker, process only data events
             if (data != null && data.isNotEmpty && data != '[DONE]') {
               try {
                 // Parse JSON data
@@ -80,19 +80,29 @@ class ArticleAnswerService {
                 if (jsonData is Map) {
                   // Extract delta from {"delta": "..."}
                   if (jsonData.containsKey('delta')) {
-                    final delta = jsonData['delta'] as String;
-                    if (delta.isNotEmpty) {
-                      yield delta;
+                    final delta = jsonData['delta'];
+                    if (delta != null && delta.toString().isNotEmpty) {
+                      yield delta.toString();
                     }
                   } else if (jsonData.containsKey('content')) {
-                    yield jsonData['content'] as String;
+                    final content = jsonData['content'];
+                    if (content != null && content.toString().isNotEmpty) {
+                      yield content.toString();
+                    }
                   } else if (jsonData.containsKey('text')) {
-                    yield jsonData['text'] as String;
+                    final text = jsonData['text'];
+                    if (text != null && text.toString().isNotEmpty) {
+                      yield text.toString();
+                    }
+                  } else if (jsonData.containsKey('done') && jsonData['done'] == true) {
+                    // Handle {"done": true} format
+                    return;
                   }
                 }
               } catch (e) {
-                // If not JSON, yield raw data
-                if (eventType != 'metadata') {
+                print('[ArticleAnswerService] JSON parse error: $e, data: $data');
+                // If not JSON, yield raw data (unless it's metadata)
+                if (eventType != 'metadata' && data != 'done' && data != '[DONE]') {
                   yield data;
                 }
               }
