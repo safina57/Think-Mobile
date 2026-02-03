@@ -19,13 +19,17 @@ class FollowLoadingState extends FollowState {
 }
 
 class FollowSuccessState extends FollowState {
+  final DateTime timestamp;
+  FollowSuccessState() : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [timestamp];
 }
 
 class UnFollowSuccessState extends FollowState {
+  final DateTime timestamp;
+  UnFollowSuccessState() : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [timestamp];
 }
 
 class FollowErrorState extends FollowState {

@@ -107,8 +107,10 @@ class ArticleDeleteLoadingState extends ArticleState {
 }
 
 class ArticleDeleteSuccessState extends ArticleState {
+  final DateTime timestamp;
+  ArticleDeleteSuccessState() : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [timestamp];
 }
 
 class ArticleDeleteErrorState extends ArticleState {

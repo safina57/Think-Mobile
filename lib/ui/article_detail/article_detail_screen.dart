@@ -257,7 +257,9 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
           ),
           BlocListener<AddCommentBloc, AddCommentState>(
             listener: (context, state) {
+              print('[ArticleDetail] AddCommentBloc state: $state');
               if (state is AddCommentSuccessState) {
+                print('[ArticleDetail] Comment posted successfully, clearing and refreshing');
                 _commentController.clear();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
@@ -265,8 +267,10 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                     backgroundColor: AppColors.primary500,
                   ),
                 );
+                print('[ArticleDetail] Calling _fetchComments()');
                 _fetchComments();
               } else if (state is AddCommentErroeState) {
+                print('[ArticleDetail] Comment error: ${state.msg}');
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(state.msg),
@@ -278,17 +282,23 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
           ),
           BlocListener<LikeBloc, LikeState>(
             listener: (context, state) {
+              print('[ArticleDetail] LikeBloc state: $state');
               if (state is LikeSuccessState) {
+                print('[ArticleDetail] Like success, updating UI state');
                 setState(() {
                   isFavorited = true;
                   favoritesCount++;
                 });
+                print('[ArticleDetail] UI state updated - isFavorited: $isFavorited, count: $favoritesCount');
               } else if (state is RemoveLikeSuccessState) {
+                print('[ArticleDetail] Unlike success, updating UI state');
                 setState(() {
                   isFavorited = false;
                   favoritesCount = favoritesCount > 0 ? favoritesCount - 1 : 0;
                 });
+                print('[ArticleDetail] UI state updated - isFavorited: $isFavorited, count: $favoritesCount');
               } else if (state is LikeErrorState) {
+                print('[ArticleDetail] Like error: ${state.msg}');
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(state.msg),
