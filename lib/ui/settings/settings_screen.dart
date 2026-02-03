@@ -49,7 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _saveProfile() {
     if (_formKey.currentState!.validate()) {
       _settingsBloc.add(UpdateProfileEvent(
-        imageUrl: _imageUrlController.text.trim(),
+        imageUrl: null,
         username: _usernameController.text.trim(),
         bio: _bioController.text.trim(),
         email: _emailController.text.trim(),
@@ -118,14 +118,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _bioController.text = state.bio ?? '';
             _emailController.text = state.email ?? '';
           } else if (state is SettingsUpdateSuccessState) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: AppColors.primary500,
-              ),
-            );
-            // Reload settings to get back to loaded state
-            _settingsBloc.add(LoadSettingsEvent());
+            // Navigate back to profile page with refresh flag
+            // Don't show SnackBar here to avoid widget lifecycle issues
+            Navigator.of(context).pop(true);
           } else if (state is SettingsPasswordChangedState) {
             _passwordController.clear();
             ScaffoldMessenger.of(context).showSnackBar(
@@ -222,16 +217,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                           // Profile Section
                           _buildSectionHeader('Profile Information'),
-                          const SizedBox(height: 16),
-
-                          // Image URL Field
-                          _buildTextField(
-                            controller: _imageUrlController,
-                            label: 'Profile Picture URL',
-                            hint: 'https://example.com/image.jpg',
-                            prefixIcon: Icons.image_outlined,
-                            onChanged: (value) => setState(() {}),
-                          ),
                           const SizedBox(height: 16),
 
                           // Username Field

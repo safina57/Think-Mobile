@@ -103,6 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         setState(() {
           bio = profile.user!.bio;
           imageUrl = profile.user!.image;
+          isFollowing = profile.user!.following ?? false;
         });
       }
     } catch (e) {

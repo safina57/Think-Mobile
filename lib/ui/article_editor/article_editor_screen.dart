@@ -94,22 +94,17 @@ class _ArticleEditorScreenState extends State<ArticleEditorScreen> {
               _tags = List.from(state.tagList);
             });
           } else if (state is ArticleEditorSuccessState) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: AppColors.primary500,
-              ),
-            );
-
-            // If there's a navigator to pop (edit mode), pop it
-            if (Navigator.of(context).canPop()) {
-              Navigator.of(context).pop(true);
-            } else if (state.newSlug != null) {
-              // If created new article in tab mode, navigate to article detail
-              Navigator.of(context, rootNavigator: true).pushReplacementNamed(
+            // If we have a new slug (created article), navigate to article detail
+            if (state.newSlug != null && !isEditMode) {
+              // Pop current screen first, then navigate to article detail
+              Navigator.of(context).pop();
+              Navigator.of(context, rootNavigator: true).pushNamed(
                 '/article/detail',
                 arguments: {'slug': state.newSlug},
               );
+            } else {
+              // Edit mode - just go back
+              Navigator.of(context).pop(true);
             }
           } else if (state is ArticleEditorErrorState) {
             ScaffoldMessenger.of(context).showSnackBar(

@@ -1,5 +1,5 @@
 class CommentModel {
-  int? id;
+  String? id;
   String? createdAt;
   String? updatedAt;
   String? body;
@@ -15,7 +15,7 @@ class CommentModel {
 
   factory CommentModel.fromJson(Map<String, dynamic>? json) {
     return CommentModel(
-      id: json?['id'] as int?,
+      id: json?['id']?.toString(),
       createdAt: json?['createdAt'] as String?,
       updatedAt: json?['updatedAt'] as String?,
       body: json?['body'] as String?,
@@ -27,10 +27,10 @@ class CommentModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['body'] = body;
+    if (id != null) data['id'] = id;
+    if (createdAt != null) data['createdAt'] = createdAt;
+    if (updatedAt != null) data['updatedAt'] = updatedAt;
+    if (body != null) data['body'] = body;
     if (author != null) {
       data['author'] = author!.toJson();
     }

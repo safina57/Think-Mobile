@@ -23,7 +23,7 @@ abstract class AllArticlesRepo {
   Future<String> addComment(AddCommentModel addCommentModel, String slug);
   Future<List<ArticleModel>> getArticle(String slug);
   Future<List<CommentModel>> getComment(String slug);
-  Future<int> deleteComment(int commentId, String slug);
+  Future<int> deleteComment(String commentId, String slug);
   Future<List<ProfileModel>> getProfileData();
   Future<ProfileModel> getUserProfile(String username);
   Future<dynamic> updateProfile(ProfileModel profileModel);
@@ -190,6 +190,7 @@ class AllArticlesImpl extends AllArticlesRepo {
           username: profileData['username'],
           bio: profileData['bio'],
           image: profileData['image'],
+          following: profileData['following'],
         ),
       );
       return profile;
@@ -369,17 +370,24 @@ class AllArticlesImpl extends AllArticlesRepo {
     }
   }
 
-  Future<int> deleteComment(int commentId, String slug) async {
-    String url = ApiConstant.BASE_COMMENT_URL +
-        "/${slug}" +
-        ApiConstant.END_COMMENT_URL +
-        "/${commentId}";
-    // print("created url is :: $url");
-    http.Response response = await UserClient.instance.doDelete(url);
-    if (response.statusCode == 200) {
-      return 1;
-    } else {
-      throw Exception('Failed to delete comment');
+  Future<int> deleteComment(String commentId, String slug) async {
+    try {
+      String url = ApiConstant.BASE_COMMENT_URL +
+          "/${slug}" +
+          ApiConstant.END_COMMENT_URL +
+          "/${commentId}";
+      print('[deleteComment] URL: $url');
+      http.Response response = await UserClient.instance.doDelete(url);
+      print('[deleteComment] Status: ${response.statusCode}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return 1;
+      } else {
+        throw Exception('Failed to delete comment: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('[deleteComment] Error: $e');
+      rethrow;
     }
   }
 
@@ -484,68 +492,106 @@ class AllArticlesImpl extends AllArticlesRepo {
   }
 
   Future likeArticle(String slug) async {
-    Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
-    String url = ApiConstant.LIKE_ARTICLE + slug + "/favorite";
-    // print(url);
-    http.Response response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "content-type": "application/json",
-        "Authorization": "Token ${detailModel!.values.first.token}"
-      },
-    );
-    // print(response.body);
-    print(detailModel.values.first.token);
-    if (response.statusCode == 200) {
-      return true;
-    } else {
-      throw Exception('Failed to like article');
+    try {
+      String url = ApiConstant.LIKE_ARTICLE + slug + "/favorite";
+      print('[likeArticle] URL: $url');
+
+      Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
+      if (detailModel == null || detailModel.values.isEmpty) {
+        throw Exception('No user session found');
+      }
+
+      http.Response response = await http.post(
+        Uri.parse(url),
+        headers: {
+          "content-type": "application/json",
+          "Authorization": "Token ${detailModel.values.first.token}"
+        },
+        body: jsonEncode({}), // Send empty JSON body
+      );
+
+      print('[likeArticle] Status: ${response.statusCode}');
+      print('[likeArticle] Body: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return true;
+      } else {
+        throw Exception('Failed to like article: ${response.statusCode} - ${response.body}');
+      }
+    } catch (e) {
+      print('[likeArticle] Error: $e');
+      rethrow;
     }
   }
 
   Future removeLikeArticle(String slug) async {
-    String url = ApiConstant.LIKE_ARTICLE + slug + "/favorite";
-    // print(url);
-    http.Response response = await UserClient.instance.doDelete(url);
-    // print(response.body);
-    if (response.statusCode == 200) {
-      return true;
-    } else {
-      throw Exception('Failed to unlike article');
+    try {
+      String url = ApiConstant.LIKE_ARTICLE + slug + "/favorite";
+      print('[removeLikeArticle] URL: $url');
+      http.Response response = await UserClient.instance.doDelete(url);
+      print('[removeLikeArticle] Status: ${response.statusCode}');
+      print('[removeLikeArticle] Body: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return true;
+      } else {
+        throw Exception('Failed to unlike article: ${response.statusCode} - ${response.body}');
+      }
+    } catch (e) {
+      print('[removeLikeArticle] Error: $e');
+      rethrow;
     }
   }
 
-  Future followUser(String slug) async {
-    Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
-    String url = ApiConstant.FOLLOW_USER + slug + "/follow";
-    // print(url);
-    http.Response response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "content-type": "application/json",
-        "Authorization": "Token ${detailModel!.values.first.token}"
-      },
-    );
-    // print(response.body);
-    // print(detailModel.values.first.token);
-    if (response.statusCode == 200) {
-      return true;
-    } else {
-      throw Exception('Failed to follow user');
+  Future followUser(String username) async {
+    try {
+      String url = ApiConstant.FOLLOW_USER + username + "/follow";
+      print('[followUser] URL: $url');
+
+      Box<UserAccessData>? detailModel = await hiveStore.isExistUserAccessData();
+      if (detailModel == null || detailModel.values.isEmpty) {
+        throw Exception('No user session found');
+      }
+
+      http.Response response = await http.post(
+        Uri.parse(url),
+        headers: {
+          "content-type": "application/json",
+          "Authorization": "Token ${detailModel.values.first.token}"
+        },
+        body: jsonEncode({}), // Send empty JSON body
+      );
+
+      print('[followUser] Status: ${response.statusCode}');
+      print('[followUser] Body: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return true;
+      } else {
+        throw Exception('Failed to follow user: ${response.statusCode} - ${response.body}');
+      }
+    } catch (e) {
+      print('[followUser] Error: $e');
+      rethrow;
     }
   }
 
   Future unFollowUser(String username) async {
-    String url = ApiConstant.FOLLOW_USER + username + "/follow";
-    // print(url);
-    http.Response response = await UserClient.instance.doDelete(url);
-    // print(response.body);
-    if (response.statusCode == 200) {
-      return true;
-    } else {
-      throw Exception(
-        'Failed to unfollow user',
-      );
+    try {
+      String url = ApiConstant.FOLLOW_USER + username + "/follow";
+      print('[unFollowUser] URL: $url');
+      http.Response response = await UserClient.instance.doDelete(url);
+      print('[unFollowUser] Status: ${response.statusCode}');
+      print('[unFollowUser] Body: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return true;
+      } else {
+        throw Exception('Failed to unfollow user: ${response.statusCode} - ${response.body}');
+      }
+    } catch (e) {
+      print('[unFollowUser] Error: $e');
+      rethrow;
     }
   }
 }

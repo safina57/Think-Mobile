@@ -118,7 +118,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
     ));
   }
 
-  void _deleteComment(int commentId) {
+  void _deleteComment(String commentId) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(

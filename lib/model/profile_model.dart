@@ -22,6 +22,7 @@ class User {
   String? bio;
   String? image;
   String? password;
+  bool? following;
 
   User({
     this.email,
@@ -29,6 +30,7 @@ class User {
     this.bio,
     this.image,
     this.password,
+    this.following,
   });
 
   User.fromJson(Map<String, dynamic> json) {
@@ -37,6 +39,7 @@ class User {
     bio = json['bio'];
     image = json['image'];
     password = json['password'];
+    following = json['following'];
   }
 
   Map<String, dynamic> toJson() {
