@@ -10,6 +10,7 @@ class ThemeContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = screenSize ?? MediaQuery.of(context).size;
     return Responsive.isSmallScreen(context)
         ? Container(
             width: double.infinity,
@@ -42,8 +43,8 @@ class ThemeContainer extends StatelessWidget {
               padding: EdgeInsets.only(
                 top: 30,
                 bottom: 30,
-                left: screenSize.width / 3,
-                right: screenSize.width / 3,
+                left: size.width / 3,
+                right: size.width / 3,
               ),
               child: Container(
                 constraints: BoxConstraints(

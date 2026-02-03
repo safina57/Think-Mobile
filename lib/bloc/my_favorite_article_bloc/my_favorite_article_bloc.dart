@@ -17,15 +17,23 @@ class MyFavoriteArticlesBloc
     on<FetchNextMyFavoriteArticlesEvent>(_onFetchNextMyFavoriteArticlesEvent);
   }
 
-  _onFetchMyFavoriteArticlesEvent(MyFavoriteArticlesEvent event,
+  _onFetchMyFavoriteArticlesEvent(FetchMyFavoriteArticlesEvent event,
       Emitter<MyFavoriteArticlesState> emit) async {
     try {
       offset = 0;
       emit(MyFavoriteArticlesLoadingState());
 
-      List<AllArticlesModel> aData =
-          (await repo.getMyFavoriteArticles(offset, limit))
-              .cast<AllArticlesModel>();
+      List<AllArticlesModel> aData;
+
+      if (event.username != null) {
+        // Fetch favorited articles by specific user
+        aData = (await repo.getFavoritedArticlesByUser(event.username!, offset, limit))
+            .cast<AllArticlesModel>();
+      } else {
+        // Fetch current user's favorited articles
+        aData = (await repo.getMyFavoriteArticles(offset, limit))
+            .cast<AllArticlesModel>();
+      }
 
       if (aData.isEmpty) {
         emit(NoMyFavoriteArticlesState());

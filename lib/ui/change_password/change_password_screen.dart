@@ -1,55 +1,36 @@
-import 'package:think/utils/AppColors.dart';
 import 'package:flutter/material.dart';
+import 'package:think/ui/settings/settings_screen.dart';
+import 'package:think/utils/AppColors.dart';
 
-class ChangePasswordScreen extends StatelessWidget {
+class ChangePasswordScreen extends StatefulWidget {
   static const changePasswordUrl = '/change-password';
-  
+
   const ChangePasswordScreen({Key? key}) : super(key: key);
 
   @override
+  State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
+}
+
+class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Navigate to settings screen where password change is available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Navigator.of(context).pushReplacementNamed(
+        SettingsScreen.settingsUrl,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.primaryColor,
-        title: Text(
-          'Change Password',
-          style: TextStyle(
-            color: AppColors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        iconTheme: IconThemeData(color: AppColors.white),
-      ),
+    // Show a loading indicator while navigating
+    return const Scaffold(
+      backgroundColor: AppColors.scaffold_background,
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.construction_outlined,
-              size: 80,
-              color: AppColors.primaryColor,
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Change Password',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
-            ),
-            SizedBox(height: 10),
-            Text(
-              'This feature is coming soon!',
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.black.withOpacity(0.6),
-              ),
-            ),
-          ],
+        child: CircularProgressIndicator(
+          color: AppColors.primary500,
         ),
       ),
     );

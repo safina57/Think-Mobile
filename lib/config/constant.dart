@@ -1,10 +1,8 @@
 class ApiConstant {
   // Use 10.0.2.2 for Android emulator to access host machine's localhost
   // Use localhost for iOS simulator or web
-  /*#1*/
-  static const BASE_URL = "http://10.0.2.2:3000"; // Changed from localhost
-  /*#2*/
-  static const SUB_URL = "/api";
+  /*#1*/ static const BASE_URL = "http://localhost:3000"; // Use localhost for web/iOS, 10.0.2.2 for Android emulator
+  /*#2*/ static const SUB_URL = "/api";
 
   /*#3*/
   static const LOGIN = BASE_URL + SUB_URL + "/users/login";
@@ -41,6 +39,9 @@ class ApiConstant {
   static const UPDATE_USER = "$BASE_URL$SUB_URL/user";
   /*#19*/
   static const FOLLOW_USER = "$BASE_URL$SUB_URL/profiles/";
+  /*#20*/
+  static const ARTICLE_ANSWER = "$BASE_URL$SUB_URL/articles/";
+  // Usage: ARTICLE_ANSWER + "{slug}" + "/answer" (POST, streaming)
 }
 
 const String NO_INTERNET =

@@ -19,16 +19,18 @@ class LikeLoadingState extends LikeState {
 
 class LikeSuccessState extends LikeState {
   final String msg;
-  LikeSuccessState({required this.msg});
+  final DateTime timestamp;
+  LikeSuccessState({required this.msg}) : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [msg];
+  List<Object?> get props => [msg, timestamp];
 }
 
 class RemoveLikeSuccessState extends LikeState {
   final String msg;
-  RemoveLikeSuccessState({required this.msg});
+  final DateTime timestamp;
+  RemoveLikeSuccessState({required this.msg}) : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [msg];
+  List<Object?> get props => [msg, timestamp];
   @override
   String toString() {
     return msg;

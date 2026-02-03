@@ -73,6 +73,8 @@ class DeleteCommentErrorState extends CommentState {
 }
 
 class DeleteCommentSuccessState extends CommentState {
+  final DateTime timestamp;
+  DeleteCommentSuccessState() : timestamp = DateTime.now();
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [timestamp];
 }

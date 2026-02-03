@@ -29,6 +29,12 @@ class HiveStore {
     try {
       await Hive.deleteBoxFromDisk(hiveStore.userId);
     } catch (e) {}
+    try {
+      await Hive.deleteBoxFromDisk(hiveStore.tokenKey);
+    } catch (e) {}
+    try {
+      await Hive.deleteBoxFromDisk(hiveStore.tokenId);
+    } catch (e) {}
     await HydratedBloc.storage.clear();
     await hiveStore.init();
   }

@@ -21,7 +21,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
     if (header != null) {
       head.addAll(header);
@@ -40,7 +40,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
     if (header != null) {
       head.addAll(header);
@@ -76,7 +76,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
     if (header != null) {
       head.addAll(header);
@@ -98,7 +98,7 @@ class UserClient {
 
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
 
     if (header != null) {
@@ -148,7 +148,7 @@ class UserClient {
 
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
 
     if (header != null) {
@@ -197,7 +197,7 @@ class UserClient {
 
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
 
     if (header != null) {
@@ -238,7 +238,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
 
     if (header != null) {
@@ -287,7 +287,7 @@ class UserClient {
     }
     Map<String, String> head = {
       "content-type": "application/json",
-      "Authorization": "Bearer ${userData.values.last.token}",
+      "Authorization": "Token ${userData.values.first.token}",
     };
     if (header != null) {
       head.addAll(header);

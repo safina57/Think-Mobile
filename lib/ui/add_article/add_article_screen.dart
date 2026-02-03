@@ -1,5 +1,6 @@
-import 'package:think/utils/AppColors.dart';
 import 'package:flutter/material.dart';
+import 'package:think/ui/article_editor/article_editor_screen.dart';
+import 'package:think/utils/AppColors.dart';
 
 class AddArticleScreen extends StatefulWidget {
   static const addArticleUrl = '/addArticle';
@@ -10,35 +11,29 @@ class AddArticleScreen extends StatefulWidget {
 }
 
 class _AddArticleScreenState extends State<AddArticleScreen> {
+  bool _hasNavigated = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Navigate to article editor after frame is rendered
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_hasNavigated && mounted) {
+        _hasNavigated = true;
+        // Use root navigator to escape the tab navigator
+        Navigator.of(context, rootNavigator: true).pushNamed(
+          ArticleEditorScreen.newArticleUrl,
+        );
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.article_outlined,
-              size: 80,
-              color: AppColors.primaryColor,
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Add Article',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
-              child: Text(
-                'This feature is coming soon! You will be able to create and publish your articles here.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-              ),
-            ),
-          ],
-        ),
-      ),
+    // Show empty container - the navigation happens so fast the user won't see this
+    return const Scaffold(
+      backgroundColor: AppColors.scaffold_background,
+      body: SizedBox.shrink(),
     );
   }
 }

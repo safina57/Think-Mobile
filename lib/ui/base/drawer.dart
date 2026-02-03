@@ -1,8 +1,6 @@
 import 'package:think/main.dart';
-import 'package:think/ui/about_us/about_us_screen.dart';
 import 'package:think/ui/profile/profile_screen.dart';
-import 'package:think/ui/change_password/change_password_screen.dart';
-import 'package:think/ui/my_articles/my_articles_screen.dart';
+import 'package:think/ui/settings/settings_screen.dart';
 import 'package:think/utils/AppColors.dart';
 import 'package:think/utils/functions.dart';
 import 'package:think/utils/image_string.dart';
@@ -60,78 +58,28 @@ class ThinkDrawer extends StatelessWidget {
               ),
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushNamed(
-                  context,
+                Navigator.of(context, rootNavigator: true).pushNamed(
                   ProfileScreen.profileUrl,
                 );
-                // for with bottionnavigationbar
-                // navigatorKey[BaseScreen.getCurrentTab(context)]
-                //     ?.currentState
-                //     ?.pushNamed(ProfileScreen.profileUrl);
               },
             ),
             Divider(endIndent: 20, indent: 20),
             ListTile(
               title: const Text(
-                'My Articles',
+                'Settings',
                 style: TextStyle(
                   fontFamily: ThinkFontFamily.robotoRegular,
                 ),
               ),
               leading: Icon(
-                CupertinoIcons.doc_person,
+                Icons.settings,
                 color: AppColors.primaryColor,
               ),
               onTap: () {
                 Navigator.pop(context);
-                Navigator.pushNamed(context, MyArticlesScreen.myArticlesUrl);
-                // for with bottionnavigationbar
-                // navigatorKey[BaseScreen.getCurrentTab(context)]
-                //     ?.currentState
-                //     ?.pushNamed(ChangePasswordScreen.changePasswordUrl);
-              },
-            ),
-            Divider(endIndent: 20, indent: 20),
-            ListTile(
-              title: const Text(
-                'Change Password',
-                style: TextStyle(
-                  fontFamily: ThinkFontFamily.robotoRegular,
-                ),
-              ),
-              leading: Icon(
-                CupertinoIcons.lock_rotation_open,
-                color: AppColors.primaryColor,
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(
-                    context, ChangePasswordScreen.changePasswordUrl);
-                // for with bottionnavigationbar
-                // navigatorKey[BaseScreen.getCurrentTab(context)]
-                //     ?.currentState
-                //     ?.pushNamed(ChangePasswordScreen.changePasswordUrl);
-              },
-            ),
-            Divider(endIndent: 20, indent: 20),
-            ListTile(
-              title: const Text(
-                'About Us',
-                style: TextStyle(
-                  fontFamily: ThinkFontFamily.robotoRegular,
-                ),
-              ),
-              leading: Icon(
-                CupertinoIcons.info,
-                color: AppColors.primaryColor,
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, AboutUsScreen.aboutUsUrl);
-                // for with bottionnavigationbar
-                // navigatorKey[BaseScreen.getCurrentTab(context)]
-                //     ?.currentState
-                //     ?.pushNamed(ChangePasswordScreen.changePasswordUrl);
+                Navigator.of(context, rootNavigator: true).pushNamed(
+                  SettingsScreen.settingsUrl,
+                );
               },
             ),
             Divider(endIndent: 20, indent: 20),

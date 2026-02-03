@@ -10,7 +10,7 @@ class fetchCommentEvent extends CommentEvent {
 }
 
 class deleteCommentEvent extends CommentEvent {
-  final int commentId;
+  final String commentId;
   final String slug;
   deleteCommentEvent({required this.commentId, required this.slug});
 

@@ -108,9 +108,9 @@ class _LoginScreenState extends State<LoginScreen> {
               }
               if (state is LoginSuccessState) {
                 CToast.instance.dismiss();
-                Navigator.pushAndRemoveUntil(
+                Navigator.pushNamedAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => BaseScreen()),
+                  BaseScreen.baseUrl,
                   (route) => false,
                 );
                 CToast.instance.showSuccess(

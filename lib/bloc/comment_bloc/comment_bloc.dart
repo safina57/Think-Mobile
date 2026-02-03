@@ -36,13 +36,19 @@ class CommentBloc extends Bloc<CommentEvent, CommentState> {
   _onDeleteCommentEvent(
       deleteCommentEvent event, Emitter<CommentState> emit) async {
     try {
-      emit(CommentDeleteLoadingState());
+      // Don't emit loading state to keep comments visible during deletion
       dynamic data = await repo.deleteComment(event.commentId, event.slug);
       if (data == 1) {
-        emit(DeleteCommentSuccessState());
+        // Immediately refetch comments after successful deletion
+        List<CommentModel> updatedComments = await repo.getComment(event.slug);
+        if (updatedComments.isEmpty) {
+          emit(NoCommentState());
+        } else {
+          emit(CommentSuccessState(commentModel: updatedComments));
+        }
       } else {
         emit(DeleteCommentErrorState(
-            msg: "Something want wrong please try again later"));
+            msg: "Something went wrong please try again later"));
       }
     } on SocketException {
       emit(CommentNoInternetState());
